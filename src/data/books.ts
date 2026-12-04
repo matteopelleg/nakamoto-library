@@ -686,7 +686,8 @@ export const books: Book[] = [
     "year": 2024,
     "btcPrice": 69702,
     "cover": "/covers/the-dao-of-bitcoin.jpg",
-    "blurb": "Scott Dedels reads Bitcoin as energy money, and asks what changes when money follows a flow instead of a decree."
+    "blurb": "Scott Dedels reads Bitcoin as energy money, and asks what changes when money follows a flow instead of a decree.",
+    "shelf": true
   },
   {
     "id": "061",
