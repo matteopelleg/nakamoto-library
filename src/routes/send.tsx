@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { Page } from "@/components/page";
 import { books } from "@/data/books";
@@ -23,7 +23,22 @@ export const Route = createFileRoute("/send")({
 function SendPage() {
   const { open } = Route.useSearch();
   const navigate = useNavigate();
+  const [zoomed, setZoomed] = useState(false);
   const received = books.filter((book) => book.shelf).sort((a, b) => a.date.localeCompare(b.date));
+
+  useEffect(() => {
+    if (!zoomed) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setZoomed(false);
+    };
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = overflow;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [zoomed]);
 
   useEffect(() => {
     document.title = "Send a Book — The Nakamoto Library";
@@ -91,10 +106,43 @@ function SendPage() {
                   <Link to="/$slug" params={{ slug: bookSlug(book) }} resetScroll={false} className="page-link">
                     {book.title}
                   </Link>
+                  {book.year ? ` (${book.year})` : null}
                 </li>
               ))}
             </ul>
-            <img src="/physical-library.jpg" alt="The books in the physical library" className="mt-6 w-full" />
+            <button
+              type="button"
+              onClick={() => setZoomed(true)}
+              aria-label="Expand the photo of the physical library"
+              className="mt-6 block w-full cursor-zoom-in p-0"
+            >
+              <img src="/physical-library.jpg" alt="The books in the physical library" className="w-full" />
+            </button>
+            {zoomed ? (
+              <div
+                role="dialog"
+                aria-modal="true"
+                aria-label="The physical library, full size"
+                onClick={() => setZoomed(false)}
+                className="fixed inset-0 z-50 flex cursor-zoom-out items-center justify-center bg-black/85 p-3"
+              >
+                <button
+                  type="button"
+                  autoFocus
+                  onClick={() => setZoomed(false)}
+                  aria-label="Close"
+                  className="absolute right-3 top-3 px-3 py-1 text-3xl leading-none text-white"
+                >
+                  ×
+                </button>
+                <img
+                  src="/physical-library.jpg"
+                  alt="The books in the physical library"
+                  onClick={(e) => e.stopPropagation()}
+                  className="max-h-full max-w-full cursor-default object-contain"
+                />
+              </div>
+            ) : null}
           </>
         ) : null}
       </div>
