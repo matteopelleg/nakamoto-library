@@ -81,7 +81,7 @@ function SendPage() {
           }
           className="mt-2 text-left underline decoration-line underline-offset-2"
         >
-          {received.length} of {books.length} in the physical library
+          {received.length} of {books.length} ({Math.round((received.length / books.length) * 100)}%) in the physical library
         </button>
         {open ? (
           <>
