@@ -1,0 +1,28 @@
+# dependencies and caches
+node_modules/
+.npm/
+
+# build output
+dist/
+.output/
+.vercel/
+.tanstack/
+.nitro/
+.cache/
+
+# env and secrets
+.env
+.env.*
+!.env.example
+
+# logs and OS
+*.log
+.DS_Store
+Thumbs.db
+
+# Grok runtime artifacts
+.grok/preview.log
+.grok/status
+
+# leftover full-source zip accidentally placed under public/
+public/nakamoto-library.zip

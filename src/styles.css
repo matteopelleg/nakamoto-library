@@ -1,0 +1,310 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: Inter;
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("/fonts/inter-300.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: Inter;
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/inter-400.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: Inter;
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/inter-500.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: Inter;
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/inter-600.woff2") format("woff2");
+}
+
+@theme {
+  --font-sans: Inter, ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --color-ink: #14110e;
+  --color-ink-2: #221c17;
+  --color-paper: #e8e8e8;
+  --color-muted: #a89884;
+  --color-line: #3a322a;
+  --color-orange: #f7931a;
+  --color-link: #ff9900;
+  --color-stamp: #2a2118;
+}
+
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  html {
+    background: #000000;
+    font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+    font-weight: 400;
+    font-synthesis: none;
+    text-shadow: none;
+    -webkit-text-stroke: 0;
+    letter-spacing: normal;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: #000000;
+    color: #e8e8e8;
+    font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.65;
+    letter-spacing: normal;
+    font-synthesis: none;
+    text-shadow: none;
+    -webkit-text-stroke: 0;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+    font-weight: 400;
+    letter-spacing: normal;
+    text-shadow: none;
+    -webkit-text-stroke: 0;
+  }
+
+  ::selection {
+    background: var(--color-orange);
+    color: var(--color-stamp);
+  }
+
+  .cover-frame {
+    aspect-ratio: 2 / 3;
+  }
+
+  .page {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 600px;
+    margin-inline: auto;
+    padding: 32px 20px 64px;
+    color: #e8e8e8;
+    font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.65;
+  }
+
+  .page-title {
+    margin: 0;
+    color: #e8e8e8;
+    font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+    font-size: 46px;
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: normal;
+  }
+
+  .page-sections {
+    margin-top: 30px;
+  }
+
+  .page-sections > * + * {
+    margin-top: 30px;
+  }
+
+  .page-heading {
+    margin: 0;
+    color: #e8e8e8;
+    font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: normal;
+  }
+
+  .page-heading + * {
+    margin-top: 8px;
+  }
+
+  .page-stack > * + * {
+    margin-top: 30px;
+  }
+
+  .page-mark {
+    display: block;
+    margin-top: 0;
+  }
+
+  .page-list {
+    margin: 16px 0;
+    padding-left: 1.25rem;
+    list-style: disc;
+  }
+
+  .page-list > * + * {
+    margin-top: 12px;
+  }
+
+  .page-link {
+    color: #ff9900;
+    font-weight: 400;
+    text-decoration-line: underline;
+    text-decoration-color: #ff9900;
+    text-underline-offset: 2px;
+  }
+
+  .plaque {
+    position: relative;
+    width: min(100%, 260px);
+    aspect-ratio: 5 / 4;
+    margin-inline: auto;
+    display: grid;
+    place-items: center;
+    padding: 36px 34px;
+    overflow: hidden;
+    border: 1px solid #6b511c;
+    background:
+      linear-gradient(180deg, rgb(255 244 210 / 0.45), rgb(255 244 210 / 0) 22%, rgb(70 42 8 / 0.18) 100%),
+      repeating-linear-gradient(90deg, rgb(255 255 255 / 0.07) 0 1px, transparent 1px 3px),
+      linear-gradient(165deg, #f3dc9a 0%, #c79a3e 32%, #edd07a 52%, #9a7428 78%, #e2c06a 100%);
+    box-shadow:
+      inset 0 1px 0 rgb(255 236 190 / 0.85),
+      inset 0 -3px 6px rgb(70 42 8 / 0.28),
+      0 10px 24px rgb(0 0 0 / 0.35);
+  }
+
+  .plaque-screw {
+    position: absolute;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 32%, #f6e7bf, #b08a45 40%, #5c4318 72%, #2c1d0a 100%);
+    box-shadow:
+      inset 0 0 0 1px rgb(40 26 8 / 0.45),
+      0 1px 1px rgb(0 0 0 / 0.4);
+  }
+
+  .plaque-screw::after {
+    content: "";
+    position: absolute;
+    top: 5px;
+    left: 1px;
+    width: 9px;
+    height: 1px;
+    background: rgb(40 24 8 / 0.75);
+    transform: rotate(-32deg);
+  }
+
+  .plaque-screw:nth-child(1) { top: 12px; left: 12px; }
+  .plaque-screw:nth-child(2) { top: 12px; right: 12px; }
+  .plaque-screw:nth-child(3) { bottom: 12px; left: 12px; }
+  .plaque-screw:nth-child(4) { bottom: 12px; right: 12px; }
+
+  .plaque-name {
+    max-width: 100%;
+    margin: 0;
+    color: #24180a;
+    font-family: Fraunces, ui-serif, Georgia, serif;
+    font-size: 34px;
+    font-weight: 500;
+    line-height: 1.12;
+    text-align: center;
+    text-shadow: 0 1px 0 rgb(255 228 170 / 0.45);
+  }
+
+  .plaque-name span {
+    display: block;
+    white-space: nowrap;
+  }
+
+  .plaque-face {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+.hero {
+  container-type: size;
+}
+
+.hero-frame {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  height: 100%;
+  width: auto;
+  aspect-ratio: 1672 / 941;
+  transform: translate(-50%, -50%);
+  container-type: size;
+  pointer-events: none;
+}
+
+@container (min-aspect-ratio: 1672 / 941) {
+  .hero-frame {
+    width: 100%;
+    height: auto;
+  }
+}
+
+.hero-count {
+  position: absolute;
+  top: 72%;
+  left: 50%;
+  display: flex;
+  width: 56%;
+  transform: translate(-50%, -50%);
+  align-items: center;
+  gap: 1.4cqw;
+  color: #fff;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-weight: 400;
+  font-size: 1.7cqh;
+  letter-spacing: 0.28em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.hero-count i {
+  height: 1px;
+  flex: 1;
+  background: rgb(255 255 255 / 0.9);
+  font-style: normal;
+}
+
+@media (max-width: 1023px) {
+  .hero-count {
+    font-size: max(12px, 2.2cqh);
+    letter-spacing: 0.16em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}
