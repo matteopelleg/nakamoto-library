@@ -383,21 +383,22 @@ function VisitLine() {
     const host = window.location.hostname;
     const live = host === "nakamotolibrary.org" || host === "www.nakamotolibrary.org" || host === "btcbooks.org" || host === "www.btcbooks.org";
     let ignore = false;
-    const load = async () => {
+    const load = async (attempt: number): Promise<void> => {
       try {
         if (live && !sessionStorage.getItem("btcbooks-counted")) {
-          sessionStorage.setItem("btcbooks-counted", "1");
           const row = await recordVisit();
+          sessionStorage.setItem("btcbooks-counted", "1");
           if (!ignore) setTotal(row.total);
           return;
         }
         const row = await readVisits();
         if (!ignore) setTotal(row.total);
       } catch {
-        if (!ignore) setTotal(null);
+        // A failed call used to hide the counter for the rest of the visit.
+        if (!ignore && attempt < 3) setTimeout(() => void load(attempt + 1), 1500 * (attempt + 1));
       }
     };
-    void load();
+    void load(0);
     return () => {
       ignore = true;
     };
@@ -489,6 +490,16 @@ export function Catalog() {
     if (country) {
       return sortBooks(
         books.filter((book) => splitAuthorNames(book.author).some((name) => authorFacts[name]?.country === country)),
+      );
+    }
+    // Search by publication year: "2026", or mixed like "mining 2023" (all terms must match).
+    const terms = q.toLowerCase().split(/\s+/).filter(Boolean);
+    if (terms.some((t) => /^\d{4}$/.test(t))) {
+      return sortBooks(
+        books.filter((book) => {
+          const text = `${book.title} ${book.subtitle ?? ""} ${book.author}`.toLowerCase();
+          return terms.every((t) => (/^\d{4}$/.test(t) ? String(book.year) === t : text.includes(t)));
+        }),
       );
     }
     if (priceQuestion) {
