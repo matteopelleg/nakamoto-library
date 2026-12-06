@@ -58,8 +58,8 @@ const rules: { title: string; body: ReactNode }[] = [
     title: "The physical library is a work in progress.",
     body: (
       <>
-        The Nakamoto Library is building a physical collection of the books documented on this website. We aim to open
-        the library on January 3rd 2027. We welcome{" "}
+        The Nakamoto Library is building a physical collection of the books documented on this website. The library
+        opens in Los Angeles soon. We welcome{" "}
         <Link to="/send" className="page-link">
           donated copies
         </Link>{" "}
