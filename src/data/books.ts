@@ -765,7 +765,8 @@ export const books: Book[] = [
     "year": 2024,
     "btcPrice": 66700,
     "cover": "/covers/resistance-money.webp",
-    "blurb": "Bitcoin isn't just for criminals, speculators, or wealthy Silicon Valley entrepreneurs – despite what the headlines say. In an imperfect world of rampant inflation, creeping authoritarianism, surveillance, censorship, and financial exclusion, bitcoin empowers individuals to elude the expanding reach and tightening grip of institutions both public and private. So although bitcoin is money, it isn't just money. Bitcoin is resistancenmoney. Resistance Money: A Philosophical Case for Bitcoin begins"
+    "blurb": "Bitcoin isn't just for criminals, speculators, or wealthy Silicon Valley entrepreneurs – despite what the headlines say. In an imperfect world of rampant inflation, creeping authoritarianism, surveillance, censorship, and financial exclusion, bitcoin empowers individuals to elude the expanding reach and tightening grip of institutions both public and private. So although bitcoin is money, it isn't just money. Bitcoin is resistancenmoney. Resistance Money: A Philosophical Case for Bitcoin begins",
+    "shelf": true
   },
   {
     "id": "066",
@@ -1169,7 +1170,8 @@ export const books: Book[] = [
     "year": 2025,
     "btcPrice": 92946,
     "cover": "/covers/bitcoin-is-for-everyone.jpg",
-    "blurb": "Natalie Brunell on a broken financial system and why Bitcoin is a path back toward an affordable life."
+    "blurb": "Natalie Brunell on a broken financial system and why Bitcoin is a path back toward an affordable life.",
+    "shelf": true
   },
   {
     "id": "115",
