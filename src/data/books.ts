@@ -821,7 +821,8 @@ export const books: Book[] = [
     "year": 2024,
     "btcPrice": 62960,
     "cover": "/covers/bitcoin-and-nash-equilibrium.jpg",
-    "blurb": "Bryan Solstin reads Bitcoin through John Nash's equilibrium, and argues that is why it holds."
+    "blurb": "Bryan Solstin reads Bitcoin through John Nash's equilibrium, and argues that is why it holds.",
+    "shelf": true
   },
   {
     "id": "070",
