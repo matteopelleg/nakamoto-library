@@ -1459,7 +1459,8 @@ export const books: Book[] = [
     "year": 2026,
     "btcPrice": 81378,
     "cover": "/covers/the-most-american-idea.jpg",
-    "blurb": "Michael Winning on why Bitcoin, not the dollar, is the money that still matches America's founding idea of freedom."
+    "blurb": "Michael Winning on why Bitcoin, not the dollar, is the money that still matches America's founding idea of freedom.",
+    "shelf": true
   },
   {
     "id": "111",
