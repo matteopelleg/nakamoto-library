@@ -121,6 +121,7 @@ export const authorX: Record<string, string> = {
   "Michael Weymans": "thebitjourney",
   "Michael Winning": "TCBcoin",
   "Mitchell Askew": "MitchellAskew",
+  "Morgen Rochard": "MorgenRochard",
   "Natalie Brunell": "natbrunell",
   "Natalie Smolenski": "NnSmolenski",
   "Nathaniel Popper": "nathanielpopper",

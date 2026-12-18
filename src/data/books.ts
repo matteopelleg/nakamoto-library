@@ -1848,5 +1848,16 @@ export const books: Book[] = [
     "btcPrice": 44774,
     "cover": "/covers/the-bitcoin-journey.jpg",
     "blurb": "Told as fiction, Michael Weymans follows two friends, a skeptic and an impulsive buyer, as they test Bitcoin's common criticisms and move from doubt to conviction."
+  },
+  {
+    "id": "173",
+    "title": "Bitcoin Personal Finance",
+    "subtitle": "Build Wealth in a Digital World",
+    "author": "Morgen Rochard",
+    "date": "2026-11-10",
+    "year": 2026,
+    "btcPrice": 75267,
+    "cover": "/covers/bitcoin-personal-finance.jpg",
+    "blurb": "Morgen Rochard, a financial planner who has advised clients on Bitcoin since 2016, shows how to build cash flow, risk, tax, retirement, and estate plans around Bitcoin."
   }
 ]

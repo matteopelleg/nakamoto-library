@@ -161,4 +161,5 @@ export const amazonAsin: Record<string, string> = {
   "170": "B00S085TRS",
   "171": "B0HVKJGHK2",
   "172": "3982695309",
+  "173": "1394394055",
 }
