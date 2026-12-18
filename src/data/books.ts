@@ -1826,5 +1826,16 @@ export const books: Book[] = [
     "btcPrice": 287,
     "cover": "/covers/bit-by-bit.jpg",
     "blurb": "Jeffrey Tucker on peer-to-peer technology, and Bitcoin as the money that comes with it."
+  },
+  {
+    "id": "171",
+    "title": "Bitcoin for Latter-day Saints",
+    "subtitle": "A Tool for the Last Days",
+    "author": "Cole Stuart",
+    "date": "2026-12-14",
+    "year": 2026,
+    "btcPrice": 47577,
+    "cover": "/covers/bitcoin-for-latter-day-saints.jpg",
+    "blurb": "Cole Stuart reads the Book of Mormon's warnings about slippery treasures alongside monetary history, and asks whether Bitcoin can help the Saints prepare."
   }
 ]
