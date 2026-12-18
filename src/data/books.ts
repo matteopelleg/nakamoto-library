@@ -1837,5 +1837,16 @@ export const books: Book[] = [
     "btcPrice": 47577,
     "cover": "/covers/bitcoin-for-latter-day-saints.jpg",
     "blurb": "Cole Stuart reads the Book of Mormon's warnings about slippery treasures alongside monetary history, and asks whether Bitcoin can help the Saints prepare."
+  },
+  {
+    "id": "172",
+    "title": "The Bitcoin Journey",
+    "subtitle": "The Enlightening Path from Doubt to Conviction",
+    "author": "Michael Weymans",
+    "date": "2026-12-18",
+    "year": 2026,
+    "btcPrice": 44774,
+    "cover": "/covers/the-bitcoin-journey.jpg",
+    "blurb": "Told as fiction, Michael Weymans follows two friends, a skeptic and an impulsive buyer, as they test Bitcoin's common criticisms and move from doubt to conviction."
   }
 ]
